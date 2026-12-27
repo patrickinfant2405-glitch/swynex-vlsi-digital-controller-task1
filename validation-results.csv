@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+V01,Normal input,1,1,PASS,"Simulation: controller(0,1,1,1) returned 1"
+V02,Missing input,Reject / no output,Reject / no output,PASS,Input validation rejected missing input_a
+V03,Constraint violation (input_a=2),Reject / no output,Reject / no output,PASS,"Input validation rejected a value outside binary set {0,1}"

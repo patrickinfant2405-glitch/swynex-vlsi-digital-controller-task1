@@ -1,0 +1,36 @@
+Task 1 - Digital Controller Validation Log
+
+Basis:
+The logic and sample cases were reconstructed from the screenshots supplied
+for the internship task. They are not an original company-provided CSV export.
+
+Specified Boolean function:
+Y = NOT(reset) AND enable AND input_a AND input_b
+
+Validation cases:
+V01 - Normal valid inputs
+Inputs: reset=0, enable=1, input_a=1, input_b=1
+Expected output: 1
+Observed output: 1
+Result: PASS
+
+V02 - Missing input
+Inputs: reset=0, enable=1, input_a=missing, input_b=1
+Expected handling: reject incomplete input
+Observed handling: REJECT: missing input
+Result: PASS
+
+V03 - Invalid binary value
+Inputs: reset=0, enable=1, input_a=2, input_b=1
+Expected handling: reject value outside {0,1}
+Observed handling: REJECT: inputs must be 0 or 1
+Result: PASS
+
+Dataset check:
+Reconstructed screenshot-based dataset: 16 rows checked
+Result: PASS (16/16 rows)
+
+Limitations:
+- Original CSV files were not supplied; the dataset was reconstructed from screenshots.
+- The screenshots do not specify a clock, so this is treated as combinational logic.
+- Reset timing/clocked behavior should be confirmed if a sequential controller is required.
